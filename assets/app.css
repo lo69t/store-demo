@@ -97,10 +97,16 @@ main{padding-block:28px 60px}
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px}
 .item{background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column}
 .item-top{
-  height:96px; display:grid; place-items:center; font-size:38px;
-  background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 22%,#fff),color-mix(in srgb,var(--brand) 10%,#fff));
+  height:104px; display:grid; place-items:center;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 18%,#fff),color-mix(in srgb,var(--brand) 7%,#fff));
 }
-.item-letter{font-family:var(--font-head);font-weight:900;font-size:30px;color:color-mix(in srgb,var(--brand) 70%,#fff)}
+.item-top .tile{
+  width:66px; height:66px; border-radius:20px; display:grid; place-items:center;
+  background:color-mix(in srgb,var(--accent) 17%,#fff);
+  border:1px solid color-mix(in srgb,var(--accent) 36%,#fff);
+  color:var(--brand);
+}
+.item-top svg{width:40px; height:40px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
 .item-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1}
 .item-body h3{font-size:17px}
 .item-desc{margin:0; font-size:14px; color:var(--muted); min-height:2.6em}

@@ -9,6 +9,42 @@
   var DATA = window.DATA || {};
   var KEY = '3m-demo:' + (SITE.key || 'demo');
 
+
+  /* ---------- أيقونات خطية (SVG داخلي، بدون أي ملفات خارجية) ---------- */
+  var ICONS = {
+    bowl: '<path d="M9 25h30a15 15 0 0 1-30 0z"/><path d="M18 15c0-2.5 3-2.5 3-5"/><path d="M27 15c0-2.5 3-2.5 3-5"/>',
+    plate: '<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="6"/>',
+    egg: '<path d="M24 10c7 0 12 9 12 16a12 12 0 0 1-24 0c0-7 5-16 12-16z"/>',
+    cheese: '<path d="M11 16v18h24z"/><circle cx="17" cy="28" r="2"/><circle cx="24" cy="30" r="1.5"/>',
+    grill: '<path d="M11 37 37 11"/><circle cx="17.5" cy="30.5" r="3.4"/><circle cx="24" cy="24" r="3.4"/><circle cx="30.5" cy="17.5" r="3.4"/>',
+    leaf: '<path d="M34 13c0 12-7 19-19 19 0-12 7-19 19-19z"/><path d="M15 32 30 17"/>',
+    cup: '<path d="M13 18h18v10a9 9 0 0 1-18 0z"/><path d="M31 21h3a4 4 0 0 1 0 8h-3"/><path d="M18 12c0-2 2-2 2-4"/><path d="M25 12c0-2 2-2 2-4"/>',
+    coffee: '<path d="M12 20h20v8a10 10 0 0 1-20 0z"/><path d="M32 23h3a3.5 3.5 0 0 1 0 7h-3"/><path d="M10 37h26"/>',
+    glass: '<path d="M14 15h20l-2.5 20a5.5 5.5 0 0 1-15 0z"/><path d="M16.5 23h15"/><path d="M27 15 33 8"/>',
+    bottle: '<path d="M20 10h8v5l3 5v16a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V20l3-5z"/><path d="M17 26h14"/>',
+    dessert: '<path d="M11 31h26l-3-9H14z"/><path d="M14 22c0-4 4-6 10-6s10 2 10 6"/><circle cx="24" cy="11" r="2"/>',
+    bag: '<path d="M16 16h16l3 22H13z"/><path d="M19 16a5 5 0 0 1 10 0"/>',
+    box: '<path d="M12 19h24v17H12z"/><path d="M12 25h24"/><path d="M20 19v-5h8v5"/>',
+    jar: '<path d="M16 17h16v3l2 4v12H14V24l2-4z"/><path d="M16 17v-4h16v4"/>',
+    carton: '<path d="M17 15h14v23H17z"/><path d="M17 15l7-4 7 4"/><path d="M17 23h14"/>',
+    butter: '<path d="M12 22h22v14H12z"/><path d="M34 22l4-4H16l-4 4"/><path d="M12 30h22"/>',
+    spray: '<path d="M18 21h10v19H18z"/><path d="M20 21v-5h6v5"/><path d="M31 15h4"/><path d="M31 20h5"/><path d="M31 25h4"/>',
+    bread: '<path d="M13 21a6 6 0 0 1 6-6h10a6 6 0 0 1 6 6v15H13z"/><path d="M20 19v17"/><path d="M27 19v17"/>',
+    cross: '<rect x="20" y="10" width="8" height="28" rx="2"/><rect x="12" y="18" width="24" height="8" rx="2"/>',
+    cart: '<path d="M10 13h4l4 15h16"/><path d="M15 18h23l-2 10H17"/><circle cx="21" cy="34" r="2.5"/><circle cx="32" cy="34" r="2.5"/>'
+  };
+
+  function iconSvg(name) {
+    var body = ICONS[name] || ICONS.plate;
+    return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + body + '</svg>';
+  }
+
+  function itemIcon(item) {
+    return iconSvg(item.icon || (DATA.categories || []).reduce(function (found, cat) {
+      return found || (cat.id === item.cat ? cat.icon : null);
+    }, null) || 'plate');
+  }
+
   /* ---------- أدوات ---------- */
   function money(piasters) {
     var value = (Math.round(piasters) / 100);
@@ -457,7 +493,7 @@
       list.forEach(function (item) {
         var card = el('article', 'item');
         card.innerHTML =
-          '<div class="item-top"><span class="item-letter">' + escapeHtml((item.name || '؟').trim().slice(0, 2)) + '</span></div>' +
+          '<div class="item-top"><span class="tile">' + itemIcon(item) + '</span></div>' +
           '<div class="item-body">' +
             '<h3>' + escapeHtml(item.name) + '</h3>' +
             '<p class="item-desc">' + escapeHtml(item.desc || '') + '</p>' +
@@ -901,6 +937,8 @@
   }
 
   window.App = {
+    icons: ICONS,
+    iconSvg: iconSvg,
     money: money,
     boot: boot,
     toast: toast,

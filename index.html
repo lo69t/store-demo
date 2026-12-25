@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوبر ماركت الحي — طلبات البيت (ديمو)</title>
+<meta name="description" content="سوبر ماركت تجريبي: حساب، منتجات ببحث وأقسام، سلة، طلب، وسجل طلبات لكل حساب. البيانات في المتصفح.">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-theme="store">
+<header class="site-header" id="app-header"></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>طلبات البيت كلها في سلة واحدة</h1>
+      <p>بقالة وألبان ومشروبات ومنظفات ومخبوزات. دوّر على اللي ناقصك، ضيفه للسلة، واطلبه لحد الباب.</p>
+      <div class="hero-meta"><span>توصيل 15 ج.م</span><span>مجاني فوق 300 ج.م</span><span>25 منتج</span></div>
+    </div>
+    <div class="hero-card">
+      <b>إزاي تطلب</b>
+      <ul><li>اعمل حساب أو سجّل دخول</li><li>دوّر على المنتج أو اختار قسم</li><li>أكد الطلب وخد رقمه</li><li>سجل طلباتك محفوظ في حسابك</li></ul>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="demo-note">دي نسخة تجريبية: الحساب والطلبات بتتخزن في المتصفح على جهازك، مفيش سيرفر ولا دفع حقيقي.</div>
+  <div class="section-head">
+    <h2>المنتجات</h2>
+    <p>25 منتج في 5 أقسام — كل الأسعار بالجنيه المصري</p>
+  </div>
+  <div class="search-row"><input id="search" type="search" placeholder="دوّر على منتج… مثال: لبن" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+  <div id="catalog"></div>
+</main>
+
+<footer id="app-footer"></footer>
+<div id="toast"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
